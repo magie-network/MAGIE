@@ -1,0 +1,27 @@
+# Example binary inputs for the live display.
+# Copy this file to a location you can edit, then replace the example values.
+# After saving changes, click Refresh instruments on the dashboard.
+
+[[binary]]
+id = "local_sensor"                # Unique identifier used by the dashboard
+name = "Local sensor"              # Name displayed in the instrument selector
+source = "/path/to/binary/files/"  # Local directory containing daily files
+filename = "sensor_{date}.bin"     # {date} is the UTC date, YYYY-MM-DD
+remote = false
+correct_xyz = false                # Preserve the file's XYZ header divisors
+# k_site = "station_alias"         # Optional recognised MAGIE station alias
+# scale = 1.0                      # Optional additional XYZ multiplier
+
+[[binary]]
+id = "remote_sensor"
+name = "Remote sensor"
+source = "user@host:/absolute/path/to/binary/files/"
+filename = "sensor_{date}.bin"
+remote = true
+correct_xyz = false
+# k_site = "station_alias"
+
+# For a source that is a complete file path, omit filename. For local folders,
+# filename can be a glob; for SSH folders, use an exact filename or template.
+# Set correct_xyz = true only when the instrument's XYZ header divisors are
+# known to be incorrect. K is unavailable if suitable station metadata is absent.
